@@ -75,8 +75,6 @@ void printTree(Node *current, int s){
     }
 }
 
-
-
 void travel(Node *current, int h, int &finalHeight){
 
     if((current->leftChild)!= nullptr){
@@ -119,6 +117,21 @@ void batchInsert(Node *&r, vector<int> allValues){
 
 }
 
+void preorderTraversal(Node *cur){
+    
+    //cout<< cur -> value<<" ";
+    travel(cur, 0, cur->height);
+    cout<<"\n"<<cur->value<<"'s height is now "<<cur->height;
+
+    if((cur->leftChild)!= nullptr){
+        preorderTraversal(cur->leftChild);
+    }
+    if((cur->rightChild)!=nullptr){
+        preorderTraversal(cur->rightChild);
+    }
+
+}
+
 int main(){
 
     Node *root = new Node(5);
@@ -129,6 +142,12 @@ int main(){
     cout<<"\n";
     travel(root, 0, root->height);
     cout<<"height: "<<root-> height;
+
+    travel(root->rightChild, 0, (root->rightChild)->height);
+    cout<<"\nheight of 8: "<<((root->rightChild)->height);
+
+    cout<<"\n";
+    preorderTraversal(root);
 
     return 0;
 }
